@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>
+            Power BI API Documentation - Certificate Management System
+        </title>
+        <style>
+            body {
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+                    "Helvetica Neue", Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                background-color: #f8f9fa;
+            }
+            .container {
+                max-width: 1000px;
+                margin: 0 auto;
+                background: white;
+                padding: 40px;
+                border-radius: 8px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            h1 {
+                color: #2c3e50;
+                border-bottom: 3px solid #3498db;
+                padding-bottom: 10px;
+            }
+            h2 {
+                color: #34495e;
+                margin-top: 30px;
+                border-left: 4px solid #3498db;
+                padding-left: 15px;
+            }
+            h3 {
+                color: #2c3e50;
+                margin-top: 25px;
+            }
+            .endpoint {
+                background: #ecf0f1;
+                padding: 15px;
+                border-radius: 5px;
+                margin: 15px 0;
+                border-left: 4px solid #27ae60;
+            }
+            .method {
+                background: #27ae60;
+                color: white;
+                padding: 4px 8px;
+                border-radius: 3px;
+                font-weight: bold;
+                font-size: 0.8em;
+                margin-right: 10px;
+            }
+            pre,
+            code {
+                background: #2c3e50;
+                color: #ecf0f1;
+                padding: 15px;
+                border-radius: 5px;
+                overflow-x: auto;
+                font-family: "Monaco", "Menlo", "Ubuntu Mono", monospace;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 15px 0;
+            }
+            th,
+            td {
+                border: 1px solid #bdc3c7;
+                padding: 12px;
+                text-align: left;
+            }
+            th {
+                background: #34495e;
+                color: white;
+            }
+            tr:nth-child(even) {
+                background: #f8f9fa;
+            }
+            .highlight {
+                background: #fff3cd;
+                border: 1px solid #ffeaa7;
+                border-radius: 5px;
+                padding: 15px;
+                margin: 15px 0;
+            }
+            .toc {
+                background: #f8f9fa;
+                border: 1px solid #e9ecef;
+                border-radius: 5px;
+                padding: 20px;
+                margin: 20px 0;
+            }
+            .toc ul {
+                list-style: none;
+                padding-left: 0;
+            }
+            .toc li {
+                margin: 5px 0;
+            }
+            .toc a {
+                color: #3498db;
+                text-decoration: none;
+            }
+            .toc a:hover {
+                text-decoration: underline;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>Power BI API Documentation</h1>
+            <p>
+                <strong
+                    >Certificate Management System - External Data
+                    Access</strong
+                >
+            </p>
+
+            <div class="toc">
+                <h3>Table of Contents</h3>
+                <ul>
+                    <li><a href="#overview">Overview</a></li>
+                    <li><a href="#authentication">Authentication</a></li>
+                    <li><a href="#companies">Companies Overview</a></li>
+                    <li><a href="#employees">Employee Data</a></li>
+                    <li><a href="#certificates">Certificate Records</a></li>
+                    <li><a href="#offerings">Certification Offerings</a></li>
+                    <li><a href="#activity">Activity Logs</a></li>
+                    <li><a href="#errors">Error Handling</a></li>
+                    <li><a href="#powerbi">Power BI Connection Guide</a></li>
+                    <li><a href="#practices">Best Practices</a></li>
+                </ul>
+            </div>
+
+            <div class="highlight">
+                <strong>Base URL:</strong>
+                https://safety-cert-tracker.replit.app/powerbi-api<br />
+                <strong>Authentication:</strong> Basic Authentication
+                (username:password)<br />
+                <strong>Format:</strong> JSON responses with standardized
+                structure
+            </div>
+
+            <h2 id="overview">Overview</h2>
+            <p>
+                The Certificate Management System provides comprehensive REST
+                API endpoints specifically designed for Power BI integration and
+                external reporting tools. These endpoints allow authorized users
+                to access structured certification data for creating custom
+                dashboards, reports, and analytics.
+            </p>
+
+            <h2 id="authentication">Authentication</h2>
+            <p>
+                All Power BI API endpoints support Basic Authentication using
+                employee credentials for direct API access.
+            </p>
+
+            <p>
+                <strong>Authentication Method:</strong> Basic Authentication<br />
+                <strong>Username:</strong> Employee Number (e.g., "12345")<br />
+                <strong>Password:</strong> Employee Password<br />
+                <strong>Header Format:</strong>Authorization: Basic
+                username:password
+            </p>
+
+            <h3>Authorization & Data Access</h3>
+            <ul>
+                <li>
+                    <strong>Company Admin Users:</strong> Can only access data
+                    for their assigned company
+                </li>
+                <li>
+                    <strong>Master Admin Users:</strong> Can access all company
+                    data or filter by specific company
+                </li>
+                <li>
+                    <strong>Employee/View-Only Users:</strong> Limited access
+                    based on role permissions
+                </li>
+            </ul>
+            <h2 id="companies">Companies Overview</h2>
+            <div class="endpoint">
+                <span class="method">GET</span><strong>/companies</strong><br />
+            </div>
+            <p>
+                Provides company information with aggregate statistics including
+                employee counts and certificate metrics.
+            </p>
+
+            <h3>Response Fields</h3>
+            <table>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>companyId</td>
+                    <td>Number</td>
+                    <td>Unique company identifier</td>
+                </tr>
+                <tr>
+                    <td>companyName</td>
+                    <td>String</td>
+                    <td>Company name</td>
+                </tr>
+                <tr>
+                    <td>address</td>
+                    <td>String</td>
+                    <td>Company address</td>
+                </tr>
+                <tr>
+                    <td>phone</td>
+                    <td>String</td>
+                    <td>Company phone number</td>
+                </tr>
+                <tr>
+                    <td>createdAt</td>
+                    <td>DateTime</td>
+                    <td>Company creation timestamp</td>
+                </tr>
+                <tr>
+                    <td>employeeCount</td>
+                    <td>Number</td>
+                    <td>Total number of employees</td>
+                </tr>
+                <tr>
+                    <td>certificateCount</td>
+                    <td>Number</td>
+                    <td>Total certificates issued</td>
+                </tr>
+                <tr>
+                    <td>activeCertificateCount</td>
+                    <td>Number</td>
+                    <td>Currently active certificates</td>
+                </tr>
+            </table>
+
+            <h2 id="employees">Employee Data</h2>
+            <div class="endpoint">
+                <span class="method">GET</span><strong>/employees</strong><br />
+            </div>
+            <p>
+                Returns detailed employee information including roles, status,
+                and company association.
+            </p>
+
+            <h3>Query Parameters</h3>
+            <ul>
+                <li>
+                    <strong>companyId</strong> (Number, optional): Filter
+                    employees by company (master admin only)
+                </li>
+            </ul>
+
+            <h3>Key Response Fields</h3>
+            <table>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>employeeId</td>
+                    <td>Number</td>
+                    <td>Unique employee identifier</td>
+                </tr>
+                <tr>
+                    <td>firstName</td>
+                    <td>String</td>
+                    <td>Employee first name</td>
+                </tr>
+                <tr>
+                    <td>lastName</td>
+                    <td>String</td>
+                    <td>Employee last name</td>
+                </tr>
+                <tr>
+                    <td>employeeNumber</td>
+                    <td>String</td>
+                    <td>Company employee number</td>
+                </tr>
+                <tr>
+                    <td>email</td>
+                    <td>String</td>
+                    <td>Employee email address</td>
+                </tr>
+                <tr>
+                    <td>jobTitle</td>
+                    <td>String</td>
+                    <td>Employee job title</td>
+                </tr>
+                <tr>
+                    <td>role</td>
+                    <td>String</td>
+                    <td>System role (employee, company_admin, etc.)</td>
+                </tr>
+                <tr>
+                    <td>active</td>
+                    <td>Boolean</td>
+                    <td>Whether employee account is active</td>
+                </tr>
+                <tr>
+                    <td>companyId</td>
+                    <td>Number</td>
+                    <td>Associated company ID</td>
+                </tr>
+            </table>
+
+            <h2 id="certificates">Certificate Records</h2>
+            <div class="endpoint">
+                <span class="method">GET</span><strong>/certificates</strong
+                ><br />
+            </div>
+            <p>
+                Comprehensive certificate data including employee information,
+                certification details, and expiry calculations.
+            </p>
+
+            <h3>Query Parameters</h3>
+            <ul>
+                <li>
+                    <strong>companyId</strong> (Number, optional): Filter
+                    certificates by company (master admin only)
+                </li>
+            </ul>
+
+            <h3>Key Response Fields</h3>
+            <table>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>certificateId</td>
+                    <td>Number</td>
+                    <td>Unique certificate identifier</td>
+                </tr>
+                <tr>
+                    <td>status</td>
+                    <td>String</td>
+                    <td>Certificate status (active, expired, etc.)</td>
+                </tr>
+                <tr>
+                    <td>issuedDate</td>
+                    <td>Date</td>
+                    <td>Date certificate was issued</td>
+                </tr>
+                <tr>
+                    <td>expiryDate</td>
+                    <td>Date</td>
+                    <td>Certificate expiration date</td>
+                </tr>
+                <tr>
+                    <td>employeeFirstName</td>
+                    <td>String</td>
+                    <td>Employee first name</td>
+                </tr>
+                <tr>
+                    <td>employeeLastName</td>
+                    <td>String</td>
+                    <td>Employee last name</td>
+                </tr>
+                <tr>
+                    <td>offeringName</td>
+                    <td>String</td>
+                    <td>Certification type name</td>
+                </tr>
+                <tr>
+                    <td>offeringCategory</td>
+                    <td>String</td>
+                    <td>Certification category</td>
+                </tr>
+                <tr>
+                    <td>daysUntilExpiry</td>
+                    <td>Number</td>
+                    <td>Calculated days until expiration</td>
+                </tr>
+                <tr>
+                    <td>expiringSoon</td>
+                    <td>Boolean</td>
+                    <td>Whether certificate expires within 30 days</td>
+                </tr>
+            </table>
+
+            <h2 id="offerings">Certification Offerings</h2>
+            <div class="endpoint">
+                <span class="method">GET</span
+                ><strong>/certification-offerings</strong><br />
+            </div>
+            <p>Available certification types and their requirements.</p>
+
+            <h3>Key Response Fields</h3>
+            <table>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>offeringId</td>
+                    <td>Number</td>
+                    <td>Unique offering identifier</td>
+                </tr>
+                <tr>
+                    <td>name</td>
+                    <td>String</td>
+                    <td>Certification name</td>
+                </tr>
+                <tr>
+                    <td>description</td>
+                    <td>String</td>
+                    <td>Certification description</td>
+                </tr>
+                <tr>
+                    <td>validityPeriod</td>
+                    <td>Number</td>
+                    <td>Validity period in days</td>
+                </tr>
+                <tr>
+                    <td>category</td>
+                    <td>String</td>
+                    <td>Certification category</td>
+                </tr>
+                <tr>
+                    <td>companyId</td>
+                    <td>Number</td>
+                    <td>Company ID (null for global offerings)</td>
+                </tr>
+            </table>
+
+            <h2 id="activity">Activity Logs</h2>
+            <div class="endpoint">
+                <span class="method">GET</span><strong>/activity-logs</strong
+                ><br />
+            </div>
+            <p>
+                Audit trail data showing user actions and system events (limited
+                to last 6 months by default).
+            </p>
+
+            <h3>Query Parameters</h3>
+            <ul>
+                <li>
+                    <strong>startDate</strong> (Date, optional): Start date for
+                    log filtering (ISO format)
+                </li>
+                <li>
+                    <strong>endDate</strong> (Date, optional): End date for log
+                    filtering (ISO format)
+                </li>
+            </ul>
+
+            <h3>Key Response Fields</h3>
+            <table>
+                <tr>
+                    <th>Field</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>logId</td>
+                    <td>Number</td>
+                    <td>Unique log entry identifier</td>
+                </tr>
+                <tr>
+                    <td>userId</td>
+                    <td>Number</td>
+                    <td>User who performed the action</td>
+                </tr>
+                <tr>
+                    <td>action</td>
+                    <td>String</td>
+                    <td>Action performed (login, create, update, etc.)</td>
+                </tr>
+                <tr>
+                    <td>resourceType</td>
+                    <td>String</td>
+                    <td>Type of resource affected</td>
+                </tr>
+                <tr>
+                    <td>details</td>
+                    <td>String</td>
+                    <td>Additional action details</td>
+                </tr>
+                <tr>
+                    <td>timestamp</td>
+                    <td>DateTime</td>
+                    <td>When action occurred</td>
+                </tr>
+                <tr>
+                    <td>companyId</td>
+                    <td>Number</td>
+                    <td>Associated company ID</td>
+                </tr>
+            </table>
+
+            <h2 id="errors">Error Handling</h2>
+            <p>All endpoints return standardized error responses:</p>
+
+            <h3>Authentication Error (401)</h3>
+            <pre><code>{"error": "Authentication required for Power BI data access"}</code></pre>
+
+            <h3>Server Error (500)</h3>
+            <pre><code>{"error": "Internal server error",<br>
+  "message": "Failed to fetch [endpoint] data"}</code></pre>
+
+            <h2 id="powerbi">Power BI Connection Guide</h2>
+
+            <h3>Step 1: Authentication Setup</h3>
+            <ol>
+                <li>
+                    Users must first log in to the Certificate Management System
+                    web application
+                </li>
+                <li>
+                    Ensure the session remains active during data refresh
+                    operations
+                </li>
+                <li>
+                    Consider setting up a dedicated service account for
+                    automated refreshes
+                </li>
+            </ol>
+
+            <h3>Step 2: Power BI Data Source Configuration</h3>
+            <ol>
+                <li>In Power BI Desktop, select "Get Data" → "Web"</li>
+                <li>
+                    Enter the API endpoint URL (e.g.,
+                    <strong
+                        >https://safety-cert-tracker.replit.app/powerbi-api/companies</strong
+                    >)
+                </li>
+                <li>
+                    Choose "Basic" options and enter your login credentials
+                    (employee number and password)
+                </li>
+                <li>Test the connection and preview the data</li>
+            </ol>
+
+            <h3>Step 3: Data Transformation</h3>
+            <ol>
+                <li>
+                    Use Power BI's data transformation tools to format dates and
+                    numbers as needed
+                </li>
+                <li>
+                    Create relationships between tables using the ID fields
+                    (companyId, userId, offeringId, etc.)
+                </li>
+                <li>Set up calculated columns for business-specific metrics</li>
+            </ol>
+
+            <h2 id="practices">Best Practices</h2>
+
+            <h3>Performance Optimization</h3>
+            <ul>
+                <li>
+                    Use date range parameters for activity logs to limit data
+                    volume
+                </li>
+                <li>Consider company-specific filtering for large datasets</li>
+                <li>Implement incremental refresh where possible</li>
+            </ul>
+
+            <h3>Security Considerations</h3>
+            <ul>
+                <li>
+                    Use dedicated service accounts with appropriate role
+                    permissions
+                </li>
+                <li>Regularly rotate authentication credentials</li>
+                <li>Monitor API access through activity logs</li>
+                <li>Ensure compliance with data privacy regulations</li>
+            </ul>
+
+            <h3>Data Modeling</h3>
+            <ul>
+                <li>
+                    Establish proper relationships between companies, employees,
+                    and certificates
+                </li>
+                <li>
+                    Use the metadata endpoint to understand field definitions
+                </li>
+                <li>
+                    Implement proper date hierarchies for time-based analysis
+                </li>
+                <li>
+                    Create calculated measures for KPIs like certificate
+                    compliance rates
+                </li>
+            </ul>
+
+            <div class="highlight">
+                <strong>Support:</strong> For technical support or additional
+                API requirements, contact your system administrator or the
+                development team.<br />
+                <strong>Last Updated:</strong> July 30, 2025<br />
+                <strong>API Version:</strong> 1.0
+            </div>
+        </div>
+    </body>
+</html>
